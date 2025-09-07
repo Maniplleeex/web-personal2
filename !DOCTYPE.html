@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForYou Store - Komunitas Discord Genshin Impact</title>
+  <!-- Google Fonts: Cinzel (fantasy, elegan) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Cinzel', serif;
+      color: #f0e6d2;
+      background: url('https://wallpapercave.com/wp/wp9550687.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+
+      /* Animasi fade-in */
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    /* Overlay for better text visibility */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 25, 40, 0.6);
+      z-index: -1;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(10, 25, 40, 0.85);
+      z-index: 1000;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f5d76e;
+      text-shadow:
+        0 0 5px #f5d76e,
+        0 0 10px #f5d76e,
+        0 0 20px #f5d76e;
+      cursor: default;
+      user-select: none;
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    nav a {
+      color: #f0e6d2;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: #f5d76e;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #f5d76e;
+    }
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+
+    /* Join Button */
+    .btn-join {
+      background: linear-gradient(45deg, #f5d76e, #d4af37);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 700;
+      color: #1a1a1a;
+      cursor: pointer;
+      box-shadow:
+        0 0 8px #f5d76e,
+        0 0 15px #d4af37;
+      transition: box-shadow 0.3s ease, transform 0.2s ease;
+      font-family: 'Cinzel', serif;
+    }
+    .btn-join:hover,
+    .btn-join:focus {
+      box-shadow:
+        0 0 15px #f5d76e,
+        0 0 30px #d4af37,
+        0 0 40px #f5d76e;
+      transform: scale(1.05);
+      outline: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 20px 60px 20px;
+      max-width: 700px;
+      text-shadow:
+        0 0 5px rgba(0,0,0,0.7),
+        0 0 10px rgba(0,0,0,0.7);
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      color: #f5d76e;
+      text-shadow:
+        0 0 10px #f5d76e,
+        0 0 20px #d4af37;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      color: #f0e6d2;
+    }
+
+    /* Hero Buttons */
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border: none;
+      font-family: 'Cinzel', serif;
+      transition: box-shadow 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 0 8px transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    /* Blue button with glow */
+    .btn-primary {
+      background-color: #3b82f6;
+      color: #e0e7ff;
+      box-shadow:
+        0 0 10px #3b82f6,
+        0 0 20px #60a5fa;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      box-shadow:
+        0 0 20px #3b82f6,
+        0 0 40px #60a5fa,
+        0 0 60px #93c5fd;
+      transform: scale(1.05);
+      outline: none;
+    }
+    /* Gold button with glow */
+    .btn-secondary {
+      background: linear-gradient(45deg, #f5d76e, #d4af37);
+      color: #1a1a1a;
+      box-shadow:
+        0 0 10px #f5d76e,
+        0 0 20px #d4af37;
+    }
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      box-shadow:
+        0 0 20px #f5d76e,
+        0 0 40px #d4af37,
+        0 0 60px #f5d76e;
+      transform: scale(1.05);
+      outline: none;
+    }
+
+    /* Responsive Navigation Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      width: 28px;
+      height: 22px;
+      justify-content: space-between;
+    }
+    .nav-toggle span {
+      display: block;
+      height: 3px;
+      background: #f5d76e;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Mobile menu */
+    @media (max-width: 768px) {
+      nav {
+        position: fixed;
+        top: 80px;
+        right: 0;
+        background: rgba(10, 25, 40, 0.95);
+        height: calc(100vh - 80px);
+        width: 220px;
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 30px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        z-index: 999;
+      }
+      nav.open {
+        transform: translateX(0);
+      }
+      nav a {
+        font-size: 1.2rem;
+      }
+      .btn-join {
+        width: 100%;
+        text-align: center;
+      }
+      .nav-toggle {
+        display: flex;
+      }
+      header {
+        padding: 15px 20px;
+      }
+      .hero {
+        max-width: 100%;
+        padding: 0 20px 40px 20px;
+        align-items: center;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="logo" aria-label="Logo ForYou Store">ForYou Store</div>
+    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="primary-navigation" role="navigation" aria-label="Primary Navigation">
+      <a href="https://discord.gg/qX59yhwA6p" target="_blank" rel="noopener">Channel Store</a>
+      <a href="https://wa.me/c/6285693946079" target="_blank" rel="noopener">Produk</a>
+      <a href="https://wa.me/6285693946079" target="_blank" rel="noopener">Top Donatur</a>
+      <a href="https://wa.me/6285693946079" target="_blank" rel="noopener">Galeri Member</a>
+      <a href="https://wa.me/6285693946079" target="_blank" rel="noopener">Testimoni</a>
+      <button class="btn-join" onclick="window.open('https://discord.gg/qX59yhwA6p', '_blank', 'noopener')">Bergabung Sekarang</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" role="banner" aria-label="Selamat Datang di ForYou Store">
+      <h1>Selamat Datang di ForYou Store</h1>
+      <p>Rasakan kehangatan dan kebersamaan komunitas Discord ForYou Store dalam suasana penuh keakraban, terinspirasi dunia Genshin Impact.</p>
+      <p>Follow TikTok kami: <a href="https://www.tiktok.com/@foryou.joki" target="_blank" rel="noopener" style="color:#f5d76e;">@foryou.joki</a></p>
+      <div class="hero-buttons">
+        <a href="https://discord.gg/qX59yhwA6p" target="_blank" rel="noopener" class="btn-primary" role="button" aria-label="Jelajahi Server ForYou Store di Discord">Jelajahi Server</a>
+        <button class="btn-secondary" aria-label="Donasi ForYou Store" onclick="window.open('https://trakteer.id/ace_gaming5', '_blank', 'noopener')">Donasi ForYou Store</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Toggle mobile navigation menu
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('nav');
+
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+      navToggle.setAttribute('aria-expanded', !expanded);
+      nav.classList.toggle('open');
+    });
+
+    // Close menu when clicking a link (mobile)
+    nav.querySelectorAll('a, button.btn-join').forEach(link => {
+      link.addEventListener('click', () => {
+        if (nav.classList.contains('open')) {
+          nav.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
